@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Rare Is Your Ideal Mate? | Statistical Dating Calculator</title>
+    <meta name="description" content="Calculate the statistical rarity of finding your perfect partner based on height, eye color, profession, and more using real demographic data.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>How Rare Is Your Ideal Mate?</h1>
+            <p class="subtitle">Discover the statistical probability of finding your perfect partner using real demographic data from WHO, UN, and census bureaus worldwide.</p>
+        </header>
+
+        <main>
+            <form id="calculator-form">
+                <!-- Region Selection -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">1</span>
+                        Where are you looking?
+                    </h2>
+                    <div class="form-group">
+                        <label for="region">Region/Country</label>
+                        <select id="region" required>
+                            <option value="">Select a region...</option>
+                            <optgroup label="Global">
+                                <option value="global">Global (Worldwide)</option>
+                            </optgroup>
+                            <optgroup label="North America">
+                                <option value="usa">United States</option>
+                            </optgroup>
+                            <optgroup label="Europe">
+                                <option value="netherlands">Netherlands</option>
+                                <option value="germany">Germany</option>
+                                <option value="iceland">Iceland</option>
+                                <option value="finland">Finland/Estonia</option>
+                                <option value="poland">Poland</option>
+                                <option value="italy">Italy</option>
+                                <option value="spain">Spain</option>
+                                <option value="greece">Greece</option>
+                                <option value="russia">Russia</option>
+                            </optgroup>
+                            <optgroup label="Asia">
+                                <option value="china">China (Urban)</option>
+                                <option value="japan">Japan</option>
+                                <option value="south_korea">South Korea</option>
+                                <option value="india">India</option>
+                                <option value="indonesia">Indonesia</option>
+                            </optgroup>
+                        </select>
+                        <span class="help-text">Demographics vary significantly by region</span>
+                    </div>
+                </section>
+
+                <!-- Gender Selection -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">2</span>
+                        What gender are you seeking?
+                    </h2>
+                    <div class="form-group">
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="gender" value="male" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">&#9794;</span>
+                                    <span class="radio-label">Male</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="gender" value="female">
+                                <span class="radio-content">
+                                    <span class="radio-icon">&#9792;</span>
+                                    <span class="radio-label">Female</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Age Range -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">3</span>
+                        Age range
+                    </h2>
+                    <div class="form-group range-inputs">
+                        <div class="range-input">
+                            <label for="age-min">Minimum Age</label>
+                            <input type="number" id="age-min" min="18" max="100" value="25" required>
+                        </div>
+                        <span class="range-separator">to</span>
+                        <div class="range-input">
+                            <label for="age-max">Maximum Age</label>
+                            <input type="number" id="age-max" min="18" max="100" value="35" required>
+                        </div>
+                    </div>
+                    <span class="help-text">Adults 18+ only. Global adult population: ~6.4 billion</span>
+                </section>
+
+                <!-- Height -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">4</span>
+                        Height preference
+                    </h2>
+                    <div class="form-group">
+                        <label for="height-preference">Height Requirement</label>
+                        <select id="height-preference">
+                            <option value="any">Any height (no preference)</option>
+                            <option value="min">At least...</option>
+                            <option value="max">At most...</option>
+                            <option value="range">Between...</option>
+                        </select>
+                    </div>
+                    <div class="form-group height-inputs" id="height-inputs" style="display: none;">
+                        <div class="unit-toggle">
+                            <button type="button" class="unit-btn active" data-unit="cm">cm</button>
+                            <button type="button" class="unit-btn" data-unit="ft">ft/in</button>
+                        </div>
+                        <div class="height-fields">
+                            <div class="height-input-cm">
+                                <label for="height-min-cm">Minimum (cm)</label>
+                                <input type="number" id="height-min-cm" min="120" max="220" placeholder="170">
+                            </div>
+                            <div class="height-input-cm height-max-field" style="display: none;">
+                                <label for="height-max-cm">Maximum (cm)</label>
+                                <input type="number" id="height-max-cm" min="120" max="220" placeholder="185">
+                            </div>
+                            <div class="height-input-ft" style="display: none;">
+                                <label>Minimum</label>
+                                <div class="ft-in-group">
+                                    <input type="number" id="height-min-ft" min="4" max="7" placeholder="5">
+                                    <span>ft</span>
+                                    <input type="number" id="height-min-in" min="0" max="11" placeholder="8">
+                                    <span>in</span>
+                                </div>
+                            </div>
+                            <div class="height-input-ft height-max-field" style="display: none;">
+                                <label>Maximum</label>
+                                <div class="ft-in-group">
+                                    <input type="number" id="height-max-ft" min="4" max="7" placeholder="6">
+                                    <span>ft</span>
+                                    <input type="number" id="height-max-in" min="0" max="11" placeholder="2">
+                                    <span>in</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="help-text" id="height-stats">Average male height varies from 163cm (Indonesia) to 184cm (Netherlands)</span>
+                </section>
+
+                <!-- BMI/Body Type -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">5</span>
+                        Body type preference
+                    </h2>
+                    <div class="form-group">
+                        <label for="bmi-preference">Body Type</label>
+                        <select id="bmi-preference">
+                            <option value="any">Any body type (no preference)</option>
+                            <option value="underweight">Slim/Underweight (BMI &lt; 18.5)</option>
+                            <option value="normal">Normal weight (BMI 18.5-24.9)</option>
+                            <option value="overweight">Overweight (BMI 25-29.9)</option>
+                            <option value="obese">Obese (BMI 30+)</option>
+                            <option value="not_obese">Not obese (BMI &lt; 30)</option>
+                            <option value="fit">Fit/Normal or below (BMI &lt; 25)</option>
+                        </select>
+                    </div>
+                    <span class="help-text">WHO 2022: 43% of adults worldwide are overweight or obese</span>
+                </section>
+
+                <!-- Eye Color -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">6</span>
+                        Eye color
+                    </h2>
+                    <div class="form-group">
+                        <label for="eye-color">Preferred Eye Color</label>
+                        <select id="eye-color">
+                            <option value="any">Any eye color (no preference)</option>
+                            <option value="brown">Brown (70-79% globally)</option>
+                            <option value="blue">Blue (8-10% globally)</option>
+                            <option value="hazel">Hazel (~5% globally)</option>
+                            <option value="green">Green (~2% globally - rarest!)</option>
+                            <option value="gray">Gray (~3% globally)</option>
+                            <option value="amber">Amber (~5% globally)</option>
+                        </select>
+                    </div>
+                    <span class="help-text" id="eye-color-stats">Eye color distribution varies dramatically by region</span>
+                </section>
+
+                <!-- Occupation -->
+                <section class="form-section">
+                    <h2>
+                        <span class="section-number">7</span>
+                        Profession
+                    </h2>
+                    <div class="form-group">
+                        <label for="occupation">Preferred Occupation</label>
+                        <select id="occupation">
+                            <option value="any">Any profession (no preference)</option>
+                            <optgroup label="Healthcare">
+                                <option value="doctor">Doctor/Physician (0.47%)</option>
+                                <option value="nurse">Registered Nurse (2.13%)</option>
+                            </optgroup>
+                            <optgroup label="Legal & Business">
+                                <option value="lawyer">Lawyer (0.49%)</option>
+                                <option value="accountant">Accountant (0.94%)</option>
+                                <option value="manager">Manager/Executive (7.1%)</option>
+                            </optgroup>
+                            <optgroup label="STEM">
+                                <option value="engineer">Engineer (1.13%)</option>
+                                <option value="software_dev">Software Developer (1.07%)</option>
+                                <option value="scientist">Scientist (0.94%)</option>
+                                <option value="architect">Architect (0.08%)</option>
+                            </optgroup>
+                            <optgroup label="Education">
+                                <option value="teacher">Teacher (5.8%)</option>
+                            </optgroup>
+                            <optgroup label="Public Service">
+                                <option value="pilot">Pilot (0.10%)</option>
+                                <option value="firefighter">Firefighter (0.22%)</option>
+                                <option value="police">Police Officer (0.43%)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <span class="help-text">Percentages based on US BLS data (May 2024)</span>
+                </section>
+
+                <button type="submit" class="calculate-btn">
+                    Calculate Rarity
+                    <span class="btn-icon">&rarr;</span>
+                </button>
+            </form>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Your Ideal Mate Rarity</h2>
+                </div>
+
+                <div class="rarity-score">
+                    <div class="score-label">Approximately</div>
+                    <div class="score-value" id="one-in-x">1 in 1,000</div>
+                    <div class="score-sublabel">people match your criteria</div>
+                </div>
+
+                <div class="probability-display">
+                    <span class="prob-label">Probability:</span>
+                    <span class="prob-value" id="probability-percent">0.1%</span>
+                </div>
+
+                <div class="matches-estimate">
+                    <div class="matches-global">
+                        <span class="matches-number" id="global-matches">6,400,000</span>
+                        <span class="matches-label">potential matches worldwide</span>
+                    </div>
+                    <div class="matches-regional" id="regional-matches-container">
+                        <span class="matches-number" id="regional-matches">330,000</span>
+                        <span class="matches-label" id="regional-label">potential matches in United States</span>
+                    </div>
+                </div>
+
+                <div class="breakdown-section">
+                    <h3>Probability Breakdown</h3>
+                    <div class="breakdown-list" id="breakdown-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <p class="breakdown-note">
+                        Final probability = all factors multiplied together (assuming independence)
+                    </p>
+                </div>
+
+                <div class="fun-comparison" id="fun-comparison">
+                    <h3>For Perspective...</h3>
+                    <p id="comparison-text">Your criteria are about as rare as...</p>
+                </div>
+
+                <button type="button" class="recalculate-btn" onclick="document.getElementById('results').style.display='none'; window.scrollTo({top: 0, behavior: 'smooth'});">
+                    Try Different Criteria
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <div class="data-sources">
+                <h3>Data Sources</h3>
+                <ul>
+                    <li><strong>Height:</strong> NCD Risk Factor Collaboration (2,181 studies, 65M participants)</li>
+                    <li><strong>BMI:</strong> WHO Global Health Observatory 2022</li>
+                    <li><strong>Eye Color:</strong> Simcoe et al. 2021, Katsara & Nothnagel 2019</li>
+                    <li><strong>Population:</strong> UN World Population Prospects 2024</li>
+                    <li><strong>Occupation:</strong> US Bureau of Labor Statistics OEWS May 2024</li>
+                </ul>
+            </div>
+            <p class="disclaimer">
+                This calculator is for entertainment purposes. Real-world compatibility involves many factors beyond demographics.
+                Trait correlations are assumed independent for simplicity.
+            </p>
+            <p class="copyright">&copy; 2024 How Rare Is Your Ideal Mate Calculator</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
